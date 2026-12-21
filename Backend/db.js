@@ -74,6 +74,19 @@ async function writeChanges(data) {
 export const db = build(MONGODB_URI ? await loadFromMongo() : readFile());
 if (mongo) await writeChanges(db); // stores the import / seed doctors, and fills the snapshots
 
+// Windows refuses to replace a file while another program (a virus scanner, a backup) has it open.
+// That passes in a moment, so try again for up to half a second before giving up.
+function replaceFile(from, to) {
+  for (let tries = 1; ; tries++) {
+    try {
+      return fs.renameSync(from, to);
+    } catch (err) {
+      if (tries >= 50 || !["EPERM", "EACCES", "EBUSY"].includes(err.code)) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 10);
+    }
+  }
+}
+
 export function save() {
   if (mongo) {
     // Writes run one after another, in the order save() was called.
@@ -85,7 +98,7 @@ export function save() {
   const tmp = `${DB_FILE}.tmp`;
   fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
   fs.writeFileSync(tmp, JSON.stringify(out, null, 2));
-  fs.renameSync(tmp, DB_FILE);
+  replaceFile(tmp, DB_FILE);
 }
 
 // Waits for pending MongoDB writes (used on shutdown).

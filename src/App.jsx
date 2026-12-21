@@ -199,14 +199,6 @@ function App() {
           </MainLayout>
         }
       />
-      <Route
-        path="/news"
-        element={
-          <MainLayout>
-            <News />
-          </MainLayout>
-        }
-      />
       {/* Any other address */}
       <Route
         path="*"

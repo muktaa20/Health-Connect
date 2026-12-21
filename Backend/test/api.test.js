@@ -580,3 +580,12 @@ test("visitors only see who the doctors are; the rest needs a login", async () =
   const full = (await browse(`/doctors/${list[0].id}`)).data;
   assert.ok(full.fees !== undefined && full.availability && !full.locked);
 });
+
+test("an old login can't change the waitlist after a password change; odd passwords are refused politely", async () => {
+  const user = await makeUser();
+  const changed = await api("PUT", "/auth/me/password", { token: user.token, body: { current_password: "secret123", new_password: "secret456" } });
+  assert.equal(changed.status, 200);
+  assert.equal((await api("DELETE", "/waitlist/1", { token: user.token })).status, 401);
+  assert.equal((await api("DELETE", "/waitlist/1", { token: changed.data.access_token })).status, 404);
+  assert.equal((await api("POST", "/auth/login", { body: { username: user.username, password: 12345678 } })).status, 401);
+});

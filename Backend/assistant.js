@@ -31,7 +31,7 @@ const RED_FLAGS = [
   /severe allergic|anaphyla|throat (is )?(closing|swelling)/i,
 ];
 // Phones type a curly apostrophe (can’t), so all kinds are treated as a plain one.
-export const plainQuotes = (text) => String(text).replace(/[‘’ʼ´`]/g, "'");
+const plainQuotes = (text) => String(text).replace(/[‘’ʼ´`]/g, "'");
 export const looksLikeEmergency = (text) => {
   const plain = plainQuotes(text);
   return RED_FLAGS.some((re) => re.test(plain));

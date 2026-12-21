@@ -74,7 +74,6 @@ const Signup = () => {
       const resultText = await response.text();
 
       if (response.ok) {
-        console.log("Signup Successful:", resultText);
         setShowOTPForm(true);
       } else {
         setErrorMsg(resultText || "Signup failed. Try again.");

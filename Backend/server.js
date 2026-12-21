@@ -231,7 +231,7 @@ app.post("/auth/login", async (req, res) => {
   // Accepts username or email, in any letter case. A verified account wins over an unverified one.
   const matches = db.users.filter((u) => sameUsername(u.username, username) || normEmail(u.email) === normEmail(username));
   const user = matches.find((u) => u.verified) || matches[0];
-  if (!user || !(await bcrypt.compare(password || "", user.password)))
+  if (!user || !(await bcrypt.compare(String(password ?? ""), user.password)))
     return res.status(401).json({ detail: "Invalid username or password." });
   if (!user.verified) return res.status(403).json({ detail: "Please verify your email first." });
   res.json({ access_token: issueToken(user), token_type: "bearer" });
@@ -370,7 +370,7 @@ app.put("/auth/me/password", requireAuth, async (req, res) => {
   const user = currentUser(req, res);
   if (!user) return;
   const { current_password, new_password } = req.body || {};
-  if (!(await bcrypt.compare(current_password || "", user.password)))
+  if (!(await bcrypt.compare(String(current_password ?? ""), user.password)))
     return res.status(400).json({ detail: "Current password is incorrect." });
   if (passwordError(new_password)) return res.status(400).json({ detail: passwordError(new_password) });
   if (await bcrypt.compare(new_password, user.password))
@@ -670,6 +670,7 @@ app.post("/waitlist", requireAuth, (req, res) => {
 });
 
 app.delete("/waitlist/:id", requireAuth, (req, res) => {
+  if (!currentUser(req, res)) return;
   const i = db.waitlist.findIndex((w) => w.id === Number(req.params.id) && w.user_id === req.user.id);
   if (i === -1) return res.status(404).json({ detail: "Not on that waitlist." });
   db.waitlist.splice(i, 1);
@@ -1315,7 +1316,7 @@ function addLeave(doctor, body, res) {
     (a) => a.doctor_id === doctor.id && a.status === "booked" && a.date >= from && a.date <= to && toDate(a.date, a.time) > now
   );
   if (body.dry_run) return res.json({ affected: affected.length });
-  const leave = { id: Date.now(), doctor_id: doctor.id, from, to, reason: String(body.reason || "").trim().slice(0, 200), created_at: now.toISOString() };
+  const leave = { id: newId(), doctor_id: doctor.id, from, to, reason: String(body.reason || "").trim().slice(0, 200), created_at: now.toISOString() };
   db.leaves.push(leave);
   for (const a of affected) {
     a.status = "cancelled";
@@ -1409,7 +1410,7 @@ function paymentRecordOnly(a) {
 app.delete("/auth/me", requireAuth, async (req, res) => {
   const user = currentUser(req, res);
   if (!user) return;
-  if (!(await bcrypt.compare(req.body?.password || "", user.password)))
+  if (!(await bcrypt.compare(String(req.body?.password ?? ""), user.password)))
     return res.status(400).json({ detail: "Password is incorrect." });
   db.waitlist = db.waitlist.filter((w) => w.user_id !== user.id); // before their slots are offered to others
   // Upcoming visits are cancelled and refunded in full, and the doctor and waitlist are told.
@@ -1463,7 +1464,7 @@ app.post("/appointments/:id/review", requireAuth, (req, res) => {
   let review = db.reviews.find((r) => r.appointment_id === appt.id);
   if (review) Object.assign(review, { rating, comment, updated_at: new Date().toISOString() });
   else {
-    review = { id: Date.now(), appointment_id: appt.id, doctor_id: appt.doctor_id, user_id: user.id, rating, comment, created_at: new Date().toISOString() };
+    review = { id: newId(), appointment_id: appt.id, doctor_id: appt.doctor_id, user_id: user.id, rating, comment, created_at: new Date().toISOString() };
     db.reviews.push(review);
     pushNotification(doctorUserId(appt.doctor_id), "New review", `${"★".repeat(rating)} from ${user.name}`, "/doctor-portal");
   }
@@ -2144,7 +2145,6 @@ app.post("/assistant", rateLimit("assistant", 60, FIFTEEN_MIN), async (req, res)
 });
 
 // ---------- contact form ----------
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const contactHits = new Map(); // ip -> recent send times, to limit spam
 const CONTACT_LIMIT = 5; // messages per IP
 const CONTACT_WINDOW_MS = 10 * 60 * 1000; // per 10 minutes
@@ -2171,7 +2171,7 @@ app.post("/contact", async (req, res) => {
     return res.status(429).json({ detail: "Too many messages. Please try again in a few minutes." });
   contactHits.set(req.ip, [...recent, now]);
 
-  const saved = { id: now, ...msg, created_at: new Date(now).toISOString() };
+  const saved = { id: newId(), ...msg, created_at: new Date(now).toISOString() };
   db.messages.push(saved);
   save();
   // The message is already saved, so a failed email doesn't fail the request.
@@ -2197,7 +2197,7 @@ const REMINDERS = [
 
 // Emails a reminder 24 hours and 1 hour before each upcoming appointment, once each.
 // A reminder whose moment had already passed at booking time is skipped, not sent late.
-export function sendDueReminders(now = new Date()) {
+function sendDueReminders(now = new Date()) {
   let sent = 0;
   let changed = false;
   for (const a of db.appointments) {

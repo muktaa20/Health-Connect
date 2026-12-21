@@ -21,7 +21,7 @@ export function phoneError(v, { required = false } = {}) {
   return "";
 }
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function emailError(v) {
   const s = String(v ?? "").trim();
   if (!s) return "Email is required.";
