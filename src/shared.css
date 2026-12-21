@@ -1,0 +1,406 @@
+/* Styles used on more than one page. */
+@layer components {
+  .card {
+    border-radius: var(--radius-lg);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--neutral-200);
+    background-color: var(--white);
+    padding: 1rem;
+  }
+
+  .small-muted {
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-500);
+  }
+
+  .item-title {
+    font-weight: 600;
+    color: var(--neutral-800);
+  }
+
+  .text-muted {
+    color: var(--neutral-500);
+  }
+
+  .text-brand {
+    color: var(--primary-700);
+  }
+
+  .page-title {
+    font-size: var(--font-size-4xl);
+    line-height: 1.1112;
+    color: var(--neutral-950);
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-600);
+  }
+
+  .link-brand {
+    font-weight: 600;
+    color: var(--primary-700);
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .link-brand:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .field-input {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+  }
+  .field-input:focus {
+    box-shadow: 0 0 0 2px var(--primary-300);
+    outline-style: none;
+  }
+
+  .panel {
+    margin-top: 2rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--white);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 48rem) {
+    .panel {
+      padding: 2rem;
+    }
+  }
+
+  .text-accent {
+    color: var(--primary-500);
+  }
+
+  .item-name {
+    font-weight: 500;
+    color: var(--neutral-800);
+  }
+
+  .form-error {
+    margin-bottom: 0.75rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--primary-600);
+  }
+
+  .small-soft {
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-600);
+  }
+
+  .button-outline {
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+  }
+  @media (hover: hover) {
+    .button-outline:hover {
+      background-color: var(--white);
+    }
+  }
+
+  .button-accent {
+    border-radius: var(--radius-md);
+    background-color: var(--primary-500);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .button-accent:hover {
+      background-color: var(--primary-600);
+    }
+  }
+  .button-accent:disabled {
+    opacity: 60%;
+  }
+
+  .field-input-white {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    background-color: var(--white);
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+  }
+  .field-input-white:focus {
+    box-shadow: 0 0 0 2px var(--primary-300);
+    outline-style: none;
+  }
+
+  .button-delete-icon {
+    border-radius: var(--radius-md);
+    padding: 0.5rem;
+    color: var(--primary-600);
+  }
+  @media (hover: hover) {
+    .button-delete-icon:hover {
+      background-color: var(--primary-50);
+    }
+  }
+
+  .card-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    line-height: 1.4;
+    color: var(--neutral-950);
+  }
+
+  .button-primary {
+    border-radius: var(--radius-md);
+    background-color: var(--primary-700);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .button-primary:hover {
+      background-color: var(--primary-800);
+    }
+  }
+
+  .text-faint {
+    color: var(--neutral-400);
+  }
+
+  .link-action {
+    color: var(--primary-500);
+  }
+  @media (hover: hover) {
+    .link-action:hover {
+      text-decoration-line: underline;
+    }
+  }
+  .link-action:disabled {
+    color: var(--neutral-300);
+    text-decoration-line: none;
+  }
+
+  .strong-text {
+    font-weight: 600;
+    color: var(--neutral-900);
+  }
+
+  .tiny-faint {
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+    color: var(--neutral-400);
+  }
+
+  .panel-subtitle {
+    font-size: var(--font-size-xl);
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--neutral-800);
+  }
+
+  .link-underlined {
+    color: var(--neutral-900);
+    text-decoration-line: underline;
+    text-decoration-color: var(--neutral-400);
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .link-underlined:hover {
+      text-decoration-color: var(--neutral-900);
+    }
+  }
+
+  .tiny-muted {
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+    color: var(--neutral-500);
+  }
+
+  .button-primary-submit {
+    border-radius: var(--radius-md);
+    background-color: var(--primary-700);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .button-primary-submit:hover {
+      background-color: var(--primary-800);
+    }
+  }
+  .button-primary-submit:disabled {
+    opacity: 50%;
+  }
+
+  .text-body {
+    color: var(--neutral-700);
+  }
+
+  .section-title {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    color: var(--neutral-950);
+  }
+
+  .text-soft {
+    color: var(--neutral-600);
+  }
+
+  .subsection-title {
+    font-size: var(--font-size-2xl);
+    line-height: 1.3334;
+    color: var(--neutral-950);
+  }
+
+  .item-name-truncated {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--neutral-800);
+  }
+
+  .text-strong {
+    color: var(--neutral-800);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--black-a40);
+    padding-inline: 1rem;
+  }
+
+  .modal-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  .button-cancel {
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+  }
+  @media (hover: hover) {
+    .button-cancel:hover {
+      background-color: var(--neutral-100);
+    }
+  }
+
+  .button-save {
+    border-radius: var(--radius-md);
+    background-color: var(--primary-700);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .button-save:hover {
+      background-color: var(--primary-800);
+    }
+  }
+  .button-save:disabled {
+    opacity: 60%;
+  }
+
+  .page-narrow {
+    margin-inline: auto;
+    max-width: 48rem;
+    padding-inline: 1rem;
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 40rem) {
+    .page-narrow {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .page-narrow {
+      padding-top: 8rem;
+    }
+  }
+
+  .link-plain {
+    color: var(--neutral-900);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  .panel-title {
+    font-size: var(--font-size-2xl);
+    line-height: 1.3334;
+    font-weight: 700;
+    color: var(--neutral-800);
+  }
+
+  .intro-text {
+    margin-top: 0.5rem;
+    color: var(--neutral-600);
+  }
+
+  .medium-soft {
+    font-size: 15px;
+    color: var(--neutral-600);
+  }
+
+  .strong-number {
+    font-weight: 600;
+    color: var(--neutral-950);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-title-bold {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--neutral-800);
+  }
+  @media (min-width: 48rem) {
+    .page-title-bold {
+      font-size: var(--font-size-4xl);
+      line-height: 1.1112;
+    }
+  }
+
+  .page-container-narrow {
+    width: 100%;
+    margin-inline: auto;
+    margin-top: 4rem;
+    max-width: 48rem;
+    padding-inline: 1rem;
+    padding-block: 2rem;
+  }
+  @media (min-width: 40rem) {
+    .page-container-narrow {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .page-container-narrow {
+      padding-block: 3rem;
+    }
+  }
+}

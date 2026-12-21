@@ -1,130 +1,91 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
+import "./News.css";
 
-const News = () => {
-  const [newsData, setNewsData] = useState([]);
-  const [loading, setLoading] = useState(true);
+// Clinic notices. Each one describes something that really works on the site,
+// with a link to it. Newest first; add new notices at the top.
+const NOTICES = [
+  {
+    date: "2026-12-15",
+    tag: "New",
+    title: "Pay online when you book",
+    body: "You can now pay the consultation fee by UPI, card or net banking while booking. Paying at the desk still works as before. Cancel at least 4 hours ahead and an online payment is refunded in full.",
+    link: ["/doctors", "Book a visit"],
+  },
+  {
+    date: "2026-12-08",
+    tag: "New",
+    title: "Not sure which doctor to see?",
+    body: "Describe what's wrong in a sentence or two and we'll suggest a department and the doctors who are free soonest. It isn't a diagnosis, and if anything sounds urgent it will tell you to call 112.",
+    link: ["/find-doctor", "Try it"],
+  },
+  {
+    date: "2026-11-24",
+    tag: "Service",
+    title: "Prescriptions now come to your account",
+    body: "After your visit, the doctor's prescription and notes appear under My appointments. Print it, or show it on your phone at any pharmacy.",
+    link: ["/appointments", "My appointments"],
+  },
+  {
+    date: "2026-11-10",
+    tag: "Service",
+    title: "Book for your parents or children",
+    body: "Add family members to your profile once, then choose who the appointment is for when you book. Reminders come to you.",
+    link: ["/profile", "Add family members"],
+  },
+  {
+    date: "2026-10-28",
+    tag: "Service",
+    title: "Waitlist for fully booked days",
+    body: "If a doctor has no free times on the day you want, join the waitlist. We'll email you the moment someone cancels.",
+    link: ["/doctors", "Find a doctor"],
+  },
+  {
+    date: "2026-10-12",
+    tag: "Clinic",
+    title: "Video visits with most of our doctors",
+    body: "Choose 'Video call' when booking. The join link appears in your appointment 10 minutes before the start; a phone with a camera is enough.",
+    link: ["/doctors", "See who offers video"],
+  },
+  {
+    date: "2026-09-30",
+    tag: "Clinic",
+    title: "Keep your old reports in one place",
+    body: "Upload previous prescriptions, scans and lab reports to My records before your visit, so the doctor can read them beforehand.",
+    link: ["/records", "My records"],
+  },
+];
 
-  useEffect(() => {
-    // Simulated fetch from API; replace with real API endpoint
-    const fetchNews = async () => {
-      // Mock API delay
-      await new Promise((res) => setTimeout(res, 500));
+const fmt = (iso) => new Date(`${iso}T00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
-      setNewsData([
-        {
-          id: 1,
-          date: "2025-06-15",
-          title: "Health Connect Launches AI‑Powered Symptom Checker",
-          description:
-            "Our new AI-symptom checker helps users triage their symptoms instantly. Trained on thousands of anonymized cases, this tool increases accuracy by over 90%.",
-          image:
-            "https://img.freepik.com/free-photo/modern-technology-healthcare_53876-105734.jpg?w=740",
-        },
-        {
-          id: 2,
-          date: "2025-06-01",
-          title: "Mental Health Week: Free Teletherapy Sessions",
-          description:
-            "In recognition of Mental Health Awareness Month, Health Connect offers complimentary teletherapy sessions with licensed psychologists for all registered users.",
-          image:
-            "https://img.freepik.com/free-photo/therapist-consultation-mental-health_1194-318.jpg?w=740",
-        },
-        {
-          id: 3,
-          date: "2025-05-20",
-          title: "New Cardiac Care Wing Certified with JCI Accreditation",
-          description:
-            "Our upgraded Cardiac Care department received JCI accreditation, meeting global safety and quality standards. Enhanced patient workflows and modern EHR integration now live.",
-          image:
-            "https://img.freepik.com/free-photo/cardiac-care-unit-hospital_1232-5688.jpg?w=740",
-        },
-        {
-          id: 4,
-          date: "2025-05-10",
-          title: "Health Connect Integrates with Apple Health",
-          description:
-            "Users can now sync step count, heart rate, and sleep data with Apple Health. This integration enables more personalized care and real-time monitoring.",
-          image:
-            "https://img.freepik.com/free-photo/smartphone-health-app-heartbeat_1232-6781.jpg?w=740",
-        },
-        {
-          id: 5,
-          date: "2025-04-30",
-          title: "Diabetes Awareness Webinar with Top Endocrinologists",
-          description:
-            "Join our free webinar featuring leading endocrinologists discussing prevention strategies, dietary tips, and continuous glucose monitoring technologies.",
-          image:
-            "https://img.freepik.com/free-photo/online-webinar-health_1232-3456.jpg?w=740",
-        },
-        {
-          id: 6,
-          date: "2025-04-15",
-          title: "24/7 Virtual Care Now Available",
-          description:
-            "We’ve expanded our virtual care service to round-the-clock availability. Connect with certified providers anytime via video or chat—at no added cost.",
-          image:
-            "https://img.freepik.com/free-photo/telemedicine-video_call_1232-9876.jpg?w=740",
-        },
-        {
-          id: 7,
-          date: "2025-03-25",
-          title: "Health Connect Partners with Local Pharmacies",
-          description:
-            "Facilitating home delivery of prescriptions – now available in 100+ partner pharmacies across your region. Convenient and compliant with e-prescriptions.",
-          image:
-            "https://img.freepik.com/free-photo/pharmacy-prescription-delivery_1232-1123.jpg?w=740",
-        },
-        {
-          id: 8,
-          date: "2025-03-10",
-          title: "New Maternal Care Dashboard for Expecting Mothers",
-          description:
-            "Our web dashboard helps expecting moms track nutrition, fetal development, and connect with OB-GYNs seamlessly.",
-          image:
-            "https://img.freepik.com/free-photo/pregnancy-app-dashboard_1232-3344.jpg?w=740",
-        },
-      ]);
+const News = () => (
+  <div className="page-narrow">
+    <h1 className="page-title">Clinic news</h1>
+    <p className="intro-text">Changes at the clinic and on the site, newest first.</p>
 
-      setLoading(false);
-    };
-
-    fetchNews();
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <p>Loading latest news...</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="max-w-5xl mx-auto px-4 py-26">
-      <h2 className="text-4xl font-bold text-center mb-10">
-        Real‑Time Health Updates
-      </h2>
-      <div className="space-y-8">
-        {newsData.map((item) => (
-          <div
-            key={item.id}
-            className="flex flex-col md:flex-row bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow"
-          >
-            <img
-              src={item.image}
-              alt={item.title}
-              className="w-full md:w-1/3 h-48 object-cover"
-            />
-            <div className="p-6 flex-1">
-              <p className="text-sm text-gray-500 mb-2">{item.date}</p>
-              <h3 className="text-2xl font-semibold mb-2">{item.title}</h3>
-              <p className="text-gray-700">{item.description}</p>
-            </div>
+    <ol className="news__list">
+      {NOTICES.map((n) => (
+        <li key={n.title} className="news__item">
+          <div className="small-muted">
+            <time dateTime={n.date}>{fmt(n.date)}</time>
+            <span className={`news__tag ${n.tag === "New" ? "text-brand" : "text-muted"}`}>
+              {n.tag}
+            </span>
           </div>
-        ))}
-      </div>
-    </div>
-  );
-};
+          <article>
+            <h2 className="subsection-title">{n.title}</h2>
+            <p className="news__item-text">{n.body}</p>
+            <Link
+              to={n.link[0]}
+              className="news__item-link"
+            >
+              {n.link[1]}
+            </Link>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+);
 
 export default News;

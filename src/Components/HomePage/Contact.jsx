@@ -2,6 +2,10 @@ import React, { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import contactImage from "../../assets/contact.jpg";
+import Reveal from "../Common/Reveal";
+import { API_URL } from "../../config";
+import { nameError, emailError, phoneError, firstError } from "../../validation";
+import "./Contact.css";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -20,21 +24,30 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const problem = firstError(
+      nameError(formData.name),
+      emailError(formData.email),
+      phoneError(formData.phone),
+      String(formData.message || "").trim().length < 10 ? "Message should be at least 10 characters." : ""
+    );
+    if (problem) return toast.error(problem);
     setLoading(true);
 
     try {
-      const res = await fetch("https://httpbin.org/post", {
+      const res = await fetch(`${API_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
-
       const result = await res.json();
-      console.log("Test API Response:", result);
 
-      toast.success("Mesaage send ", { position: "top-right" });
+      if (!res.ok) {
+        toast.error(result.detail || "Something went wrong. Try again.");
+        return;
+      }
+      toast.success(result.message || "Message sent", { position: "top-right" });
       setFormData({
         name: "",
         email: "",
@@ -42,37 +55,33 @@ const Contact = () => {
         subject: "",
         message: "",
       });
-    } catch (error) {
-      toast.error("Something went wrong. Try again.");
+    } catch {
+      toast.error("Server not responding. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
-    <section className="bg-white py-26 px-4" id="contact">
+    <section className="home-contact__section" id="contact">
       <ToastContainer />
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">
-          Get in Touch
+      <Reveal className="home-contact__container">
+        <h2 className="home-contact__heading">
+          Write to us
         </h2>
-        <p className="text-center text-gray-600 mb-10">
-          Have questions or need assistance? Fill out the form, and our team
-          will get back to you shortly.
+        <p className="home-contact__intro">
+          Questions about a booking, a bill or a report? Reception reads every message and usually replies the same day.
+          For anything urgent, call +91 98765 43210.
         </p>
 
-        <div className="flex flex-col md:flex-row gap-10 items-center">
-          <div className="md:w-1/2">
-            <img
-              src={contactImage}
-              alt="Contact Us"
-              className="w-full h-auto object-contain"
-            />
+        <div className="home-contact__columns">
+          <div className="home-contact__photo-column">
+            <img src={contactImage} alt="Contact us" className="home-contact__photo" />
           </div>
 
           <form
             onSubmit={handleSubmit}
-            className="md:w-1/2 w-full bg-gray-50 p-8 rounded-xl shadow space-y-6"
+            className="home-contact__form"
           >
             <input
               required
@@ -80,26 +89,26 @@ const Contact = () => {
               type="text"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Your Name"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md"
+              placeholder="Your Name" aria-label="Your Name"
+              className="home-contact__field"
             />
             <input
               required
-              name="email"
+              name="email" autoComplete="email"
               type="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Your Email"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md"
+              placeholder="Your Email" aria-label="Your Email"
+              className="home-contact__field"
             />
             <input
               required
-              name="phone"
+              name="phone" autoComplete="tel"
               type="text"
               value={formData.phone}
               onChange={handleChange}
-              placeholder="Your Phone Number"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md"
+              placeholder="Your Phone Number" aria-label="Your Phone Number"
+              className="home-contact__field"
             />
             <input
               required
@@ -107,8 +116,8 @@ const Contact = () => {
               type="text"
               value={formData.subject}
               onChange={handleChange}
-              placeholder="Subject"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md"
+              placeholder="Subject" aria-label="Subject"
+              className="home-contact__field"
             />
             <textarea
               required
@@ -116,20 +125,20 @@ const Contact = () => {
               rows={4}
               value={formData.message}
               onChange={handleChange}
-              placeholder="Message"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md"
+              placeholder="Message" aria-label="Message"
+              className="home-contact__field"
             />
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-red-500 text-white font-semibold py-2 rounded-md hover:bg-red-600 transition disabled:opacity-50"
+              className="button-primary-submit"
             >
-              {loading ? "Sending..." : "Send Message"}
+              {loading ? "Sending..." : "Send message"}
             </button>
           </form>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };

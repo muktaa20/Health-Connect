@@ -1,9 +1,21 @@
+import { API_URL } from "../../config";
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import doc from "../../assets/doc.jpg";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import AuthShell, { Field, FormMessage, SubmitButton } from "../Common/AuthShell";
+import "./Signin.css";
+
+// People can log in with their email, but the menu shows their username.
+const usernameFrom = (token) => {
+  try {
+    return JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).username;
+  } catch {
+    return "";
+  }
+};
 
 const Signin = () => {
   const navigate = useNavigate();
+  const { state } = useLocation(); // { from } when a page asked them to log in
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -16,7 +28,7 @@ const Signin = () => {
 
     try {
       const response = await fetch(
-        "https://backend-health-connect.vercel.app/auth/login",
+        API_URL + "/auth/login",
         {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -32,9 +44,9 @@ const Signin = () => {
       if (response.ok) {
         localStorage.setItem("token", result.access_token);
         localStorage.setItem("token_type", result.token_type);
-        localStorage.setItem("username", username);
+        localStorage.setItem("username", usernameFrom(result.access_token) || username.trim());
 
-        navigate("/");
+        navigate(state?.from || "/", { replace: Boolean(state?.from) });
       } else {
         setErrorMsg(result.detail || "Invalid username or password.");
       }
@@ -47,61 +59,42 @@ const Signin = () => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen">
-      <div className="hidden md:block md:w-1/2">
-        <img
-          className="w-[500px] h-[700px] object-contain mx-auto my-auto"
-          src={doc}
-          alt="Doctor"
+    <AuthShell
+      title="Welcome back"
+      subtitle={
+        state?.from?.startsWith("/appointment/")
+          ? "Log in to see this doctor's fee and free times. We'll take you straight back."
+          : "Log in to book and manage your appointments."
+      }
+      footer={
+        <>
+          New to Health Connect?{" "}
+          <Link to="/signup" state={state} className="link-brand">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleLogin} className="signin__form">
+        <FormMessage error={errorMsg} />
+        <Field label="Username or email" id="username" autoComplete="username" autoCapitalize="none" spellCheck={false} autoFocus required value={username} onChange={(e) => setUsername(e.target.value)} />
+        <Field
+          label="Password"
+          id="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          aside={
+            <Link to="/forgot-password" className="signin__forgot-link">
+              Forgot password?
+            </Link>
+          }
         />
-      </div>
-
-      <div className="w-full md:w-1/2 flex flex-col justify-center px-6 py-12 bg-white">
-        <h1 className="text-4xl font-bold text-center mb-6">Welcome Back</h1>
-
-        <form
-          onSubmit={handleLogin}
-          className="max-w-md mx-auto w-full space-y-5 bg-gray-100 p-6 rounded-lg shadow"
-        >
-          {errorMsg && (
-            <p className="text-red-500 text-center text-sm">{errorMsg}</p>
-          )}
-
-          <input
-            type="text"
-            required
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="w-full px-4 py-3 border rounded focus:outline-none focus:ring-2 focus:ring-red-400"
-          />
-
-          <input
-            type="password"
-            required
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-3 border rounded focus:outline-none focus:ring-2 focus:ring-red-400"
-          />
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 bg-red-500 text-white font-semibold rounded hover:bg-red-600 transition disabled:opacity-50"
-          >
-            {loading ? "Logging in..." : "Log In"}
-          </button>
-        </form>
-
-        <p className="mt-4 text-center text-gray-600">
-          Don’t have an account?{" "}
-          <a href="/signup" className="text-red-500 underline">
-            Sign Up
-          </a>
-        </p>
-      </div>
-    </div>
+        <SubmitButton busy={loading} busyText="Logging in…">Log in</SubmitButton>
+      </form>
+    </AuthShell>
   );
 };
 

@@ -1,0 +1,196 @@
+@layer components {
+  .records__title {
+    margin-bottom: 0.5rem;
+    font-size: var(--font-size-4xl);
+    line-height: 1.1112;
+    color: var(--neutral-950);
+  }
+
+  .records__intro {
+    margin-bottom: 2rem;
+    color: var(--neutral-600);
+  }
+
+  .records__upload-form {
+    margin-bottom: 2rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--white);
+    padding: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 40rem) {
+    .records__upload-form {
+      padding: 1.5rem;
+    }
+  }
+
+  .records__drop-area {
+    display: flex;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    border-width: 2px;
+    border-style: dashed;
+    border-color: var(--neutral-300);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  @media (hover: hover) {
+    .records__drop-area:hover {
+      border-color: var(--primary-300);
+    }
+  }
+
+  .records__upload-icon {
+    margin-bottom: 0.5rem;
+    color: var(--primary-500);
+  }
+
+  .records__file-name {
+    word-break: break-all;
+    color: var(--neutral-700);
+  }
+
+  .records__file-hint {
+    margin-top: 0.25rem;
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+    color: var(--neutral-500);
+  }
+
+  .records__file-input {
+    display: none;
+  }
+
+  .records__upload-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (min-width: 40rem) {
+    .records__upload-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .records__error {
+    margin-top: 0.75rem;
+    color: var(--primary-500);
+  }
+
+  .records__upload-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .records__upload-button {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-500);
+    padding-inline: 1.25rem;
+    padding-block: 0.5rem;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .records__upload-button:hover {
+      background-color: var(--primary-600);
+    }
+  }
+  .records__upload-button:disabled {
+    opacity: 50%;
+  }
+  @media (min-width: 40rem) {
+    .records__upload-button {
+      width: auto;
+    }
+  }
+
+  :where(.records__list > :not(:last-child)) {
+    margin-block-start: 0;
+    margin-block-end: 0.75rem;
+  }
+
+  .records__record {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--white);
+    padding: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 40rem) {
+    .records__record {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .records__record-main {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .records__file-icon {
+    flex-shrink: 0;
+    color: var(--primary-500);
+  }
+
+  .records__image-icon {
+    flex-shrink: 0;
+    color: var(--info-500);
+  }
+
+  .records__record-details {
+    min-width: 0;
+  }
+
+  .records__record-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .records__share-select {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    background-color: var(--white);
+    padding-inline: 0.5rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+  @media (min-width: 40rem) {
+    .records__share-select {
+      max-width: 14rem;
+    }
+  }
+
+  .records__open-button {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+  @media (hover: hover) {
+    .records__open-button:hover {
+      background-color: var(--neutral-50);
+    }
+  }
+}

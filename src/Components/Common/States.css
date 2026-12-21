@@ -1,0 +1,114 @@
+@layer components {
+  .states__page {
+    display: flex;
+    min-height: 70vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1rem;
+    padding-top: 6rem;
+  }
+
+  .states__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 1rem;
+    padding-block: 2.5rem;
+  }
+
+  .states__button {
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--neutral-300);
+    background-color: var(--white);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--neutral-900);
+  }
+  @media (hover: hover) {
+    .states__button:hover {
+      border-color: var(--neutral-500);
+    }
+  }
+
+  .states__centered {
+    text-align: center;
+  }
+
+  .states__heartbeat {
+    height: 3.5rem;
+    width: 12rem;
+  }
+
+  .states__heartbeat-track {
+    stroke: var(--neutral-200);
+  }
+
+  .states__heartbeat-line {
+    stroke: var(--primary-700);
+  }
+
+  .states__loading-label {
+    margin-top: 0.75rem;
+    color: var(--neutral-700);
+  }
+
+  .states__loading-slow {
+    margin-top: 0.25rem;
+    font-size: 15px;
+    color: var(--neutral-500);
+  }
+
+  .states__reload-button {
+    margin-top: 1rem;
+  }
+
+  .states__icon-wrap {
+    position: relative;
+    margin-bottom: 1.25rem;
+    display: flex;
+    height: 4rem;
+    width: 4rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .states__icon-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: var(--primary-100);
+  }
+
+  .states__icon {
+    position: relative;
+    display: flex;
+    height: 4rem;
+    width: 4rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--primary-50);
+  }
+
+  .states__text {
+    margin-top: 0.25rem;
+    max-width: 24rem;
+    font-size: 15px;
+    color: var(--neutral-600);
+  }
+
+  .states__retry-button {
+    margin-top: 1.25rem;
+  }
+
+  .states__skeleton {
+    display: block;
+    border-radius: 0.25rem;
+    background-color: var(--neutral-200);
+  }
+}

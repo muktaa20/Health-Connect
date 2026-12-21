@@ -1,0 +1,66 @@
+@layer components {
+  .login-prompt__prompt {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-radius: var(--radius-lg);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--neutral-200);
+    background-color: var(--white);
+    padding: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .login-prompt__prompt {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .login-prompt__message {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .login-prompt__icon {
+    display: flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--primary-50);
+    color: var(--primary-700);
+  }
+
+  .login-prompt__text {
+    margin-top: 0.125rem;
+    font-size: 15px;
+    color: var(--neutral-600);
+  }
+
+  .login-prompt__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.75rem;
+  }
+
+  .login-prompt__sign-up-link {
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--neutral-300);
+    background-color: var(--white);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    color: var(--neutral-900);
+  }
+  @media (hover: hover) {
+    .login-prompt__sign-up-link:hover {
+      border-color: var(--neutral-500);
+    }
+  }
+}

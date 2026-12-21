@@ -1,90 +1,71 @@
+import { API_URL, authHeader } from "../../config";
+import { Skeleton, LoadError } from "../Common/States";
 import { Link } from "react-router-dom";
 import React, { useEffect, useState } from "react";
-import {
-  faHeartPulse,
-  faUserMd,
-  faTooth,
-  faEye,
-  faBrain,
-  faSyringe,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "./PopularDepartments.css";
 
-const iconMapping = {
-  faHeartPulse: faHeartPulse,
-  faUserMd: faUserMd,
-  faTooth: faTooth,
-  faEye: faEye,
-  faBrain: faBrain,
-  faSyringe: faSyringe,
+// "Dr. A, Dr. B and 3 more", so busy departments stay on one line.
+const namesLine = (names) => {
+  if (!names.length) return "No doctors at the moment";
+  if (names.length <= 3) return names.join(", ");
+  return `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
 };
 
+// Departments with their doctors' names and the lowest fee, from the live doctor list.
 const PopularDepartments = ({ isHomePage }) => {
-  const [departments, setDepartments] = useState([]);
+  const [rows, setRows] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0); // bump to try loading again
 
   useEffect(() => {
-    fetch("https://backend-health-connect.vercel.app/doctors/department")
-      .then((res) => res.json())
-      .then((data) => {
-        const departmentsWithIcons = data.departments.map((dept) => ({
-          title: dept.title,
-          iconname: iconMapping[dept.icon] || faUserMd, // fallback
-        }));
-        setDepartments(departmentsWithIcons);
-      });
-  }, []);
+    setFailed(false);
+    Promise.all([fetch(API_URL + "/doctors/department").then((r) => r.json()), fetch(API_URL + "/doctors", { headers: authHeader() }).then((r) => r.json())])
+      .then(([deps, docs]) => {
+        const list = Array.isArray(docs) ? docs : [];
+        setRows(
+          deps.departments.map(({ title }) => {
+            const mine = list.filter((d) => d.speciality?.toLowerCase() === title.toLowerCase());
+            return { title, names: mine.map((d) => d.name), from: mine.length && !mine[0].locked ? Math.min(...mine.map((d) => d.fees)) : null };
+          })
+        );
+      })
+      .catch(() => setFailed(true));
+  }, [attempt]);
 
-  return (
-    <div className="bg-gray-50 py-26 text-center">
-      {isHomePage ? (
-        <>
-          {" "}
-          <h4 className="text-gray-500 uppercase text-sm mb-2">
-            Why Choose Us?
-          </h4>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-            Health connect popular Departments
-          </h2>
-          <p className="text-gray-500 mb-10 px-4">
-            Discover the range of medical specialties that our expert team
-            offers to ensure comprehensive health care services.
-          </p>{" "}
-        </>
-      ) : (
-        <>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-            All Available Departments
-          </h2>
-          <p className="text-gray-500 mb-10 max-w-2xl mx-auto">
-            We provide a wide range of medical specialities to cater to your
-            healthcare needs. Our departments are staffed by highly qualified
-            professionals who are committed exceptional care.
-          </p>
-        </>
-      )}
-
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-6 w-11/12 mx-auto">
-        {departments.slice(0, 8).map((dept, index) => (
-          <div
-            key={index}
-            className="bg-gradient-to-b from-red-400 to-red-600 text-white rounded-xl shadow-md p-6 flex flex-col items-center transition transform hover:scale-105"
-          >
-            <FontAwesomeIcon icon={dept.iconname} className="text-4xl mb-4" />
-            <h3 className="text-lg font-semibold">{dept.title}</h3>
-          </div>
-        ))}
-      </div>
-      {isHomePage && (
-        <div className="mt-10">
-          <Link to="/department">
-            <button className="px-6 py-3 bg-red-600 text-white font-semibold rounded-full hover:scale-105">
-              View More
-            </button>
-          </Link>
-        </div>
-      )}
-    </div>
+  const list = (
+    <section aria-labelledby="departments">
+      <h2 id="departments" className="section-title">
+        {isHomePage ? "Departments" : "All departments"}
+      </h2>
+      <ul className="home-popular-departments__list">
+        {failed ? (
+          <li>
+            <LoadError title="We couldn't load the departments" onRetry={() => setAttempt((n) => n + 1)} />
+          </li>
+        ) : rows === null
+          ? Array.from({ length: 6 }, (_, i) => (
+              <li key={i} className="home-popular-departments__loading-item">
+                <Skeleton className="home-popular-departments__skeleton-name" />
+                <Skeleton className="home-popular-departments__skeleton-detail" />
+              </li>
+            ))
+          : rows.map((d) => (
+              <li key={d.title} className="home-popular-departments__department">
+                <Link to={`/doctor/${encodeURIComponent(d.title.toLowerCase())}`} className="home-popular-departments__department-link">
+                  <span className="home-popular-departments__department-row">
+                    <span className="home-popular-departments__title">{d.title}</span>
+                    {d.from != null && <span className="home-popular-departments__department-fee">from ₹{d.from}</span>}
+                  </span>
+                  <span className="home-popular-departments__department-doctors">{namesLine(d.names)}</span>
+                </Link>
+              </li>
+            ))}
+      </ul>
+    </section>
   );
+
+  if (isHomePage) return list;
+  return <div className="home-popular-departments__page">{list}</div>;
 };
 
 export default PopularDepartments;

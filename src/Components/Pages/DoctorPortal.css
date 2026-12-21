@@ -1,0 +1,459 @@
+@layer components {
+  .doctor-portal__status--booked {
+    background-color: var(--success-100);
+    color: var(--success-700);
+  }
+
+  .doctor-portal__status--completed {
+    background-color: var(--info-100);
+    color: var(--info-700);
+  }
+
+  .doctor-portal__status--no-show {
+    background-color: var(--neutral-200);
+    color: var(--neutral-600);
+  }
+
+  .doctor-portal__denied {
+    min-height: 100vh;
+    padding-inline: 1rem;
+    padding-top: 8rem;
+    text-align: center;
+  }
+
+  .doctor-portal__denied-text {
+    margin-top: 0.5rem;
+    color: var(--neutral-500);
+  }
+
+  .doctor-portal__page {
+    width: 100%;
+    margin-inline: auto;
+    margin-top: 4rem;
+    padding-inline: 1rem;
+    padding-block: 2rem;
+  }
+  @media (min-width: 40rem) {
+    .doctor-portal__page {
+      max-width: 40rem;
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .doctor-portal__page {
+      max-width: 48rem;
+      padding-block: 3rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .doctor-portal__page {
+      max-width: 64rem;
+    }
+  }
+  @media (min-width: 80rem) {
+    .doctor-portal__page {
+      max-width: 80rem;
+    }
+  }
+  @media (min-width: 96rem) {
+    .doctor-portal__page {
+      max-width: 96rem;
+    }
+  }
+
+  .doctor-portal__header {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .doctor-portal__header {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .doctor-portal__photo {
+    height: 4rem;
+    width: 4rem;
+    border-radius: 9999px;
+    object-fit: cover;
+  }
+
+  .doctor-portal__header-text {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .doctor-portal__title {
+    font-size: var(--font-size-2xl);
+    line-height: 1.3334;
+    font-weight: 700;
+    color: var(--neutral-800);
+  }
+  @media (min-width: 48rem) {
+    .doctor-portal__title {
+      font-size: var(--font-size-3xl);
+      line-height: 1.2;
+    }
+  }
+
+  .doctor-portal__rating {
+    margin-left: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    vertical-align: middle;
+  }
+
+  .doctor-portal__tabs {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+  }
+  @media (min-width: 40rem) {
+    .doctor-portal__tabs {
+      gap: 0.5rem;
+    }
+  }
+
+  .doctor-portal__tab {
+    margin-bottom: -1px;
+    border-bottom-style: solid;
+    border-bottom-width: 2px;
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  @media (min-width: 40rem) {
+    .doctor-portal__tab {
+      padding-inline: 1rem;
+    }
+  }
+
+  .doctor-portal__tab--active {
+    border-color: var(--primary-500);
+    color: var(--primary-500);
+  }
+
+  .doctor-portal__tab--inactive {
+    border-color: transparent;
+    color: var(--neutral-600);
+  }
+  @media (hover: hover) {
+    .doctor-portal__tab--inactive:hover {
+      color: var(--neutral-800);
+    }
+  }
+
+  :where(.doctor-portal__appointments > :not(:last-child)) {
+    margin-block-start: 0;
+    margin-block-end: 1rem;
+  }
+
+  .doctor-portal__appointment {
+    border-radius: var(--radius-lg);
+    background-color: var(--white);
+    padding: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 40rem) {
+    .doctor-portal__appointment {
+      padding: 1.25rem;
+    }
+  }
+
+  .doctor-portal__appointment-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .doctor-portal__visit-type {
+    margin-top: 0.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-500);
+  }
+
+  .doctor-portal__video-icon {
+    color: var(--info-600);
+  }
+
+  .doctor-portal__status {
+    border-radius: 9999px;
+    padding-inline: 0.5rem;
+    padding-block: 0.25rem;
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+    font-weight: 600;
+  }
+
+  .doctor-portal__patient {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-700);
+  }
+
+  .doctor-portal__patient-details {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .doctor-portal__patient-name {
+    font-weight: 500;
+  }
+
+  .doctor-portal__patient-meta {
+    font-weight: 400;
+    color: var(--neutral-500);
+  }
+
+  .doctor-portal__patient-contact {
+    margin-top: 0.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    color: var(--neutral-500);
+  }
+
+  .doctor-portal__phone-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  @media (hover: hover) {
+    .doctor-portal__phone-link:hover {
+      color: var(--primary-500);
+    }
+  }
+
+  .doctor-portal__email-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    word-break: break-all;
+  }
+  @media (hover: hover) {
+    .doctor-portal__email-link:hover {
+      color: var(--primary-500);
+    }
+  }
+
+  .doctor-portal__payment {
+    margin-top: 0.5rem;
+  }
+
+  .doctor-portal__records {
+    margin-top: 0.75rem;
+  }
+
+  .doctor-portal__records-heading {
+    margin-bottom: 0.25rem;
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+    font-weight: 600;
+    color: var(--neutral-500);
+    text-transform: uppercase;
+  }
+
+  .doctor-portal__records-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .doctor-portal__record-button {
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 0.5rem;
+    padding-block: 0.25rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+  @media (hover: hover) {
+    .doctor-portal__record-button:hover {
+      background-color: var(--neutral-50);
+    }
+  }
+
+  .doctor-portal__record-icon {
+    flex-shrink: 0;
+    color: var(--primary-500);
+  }
+
+  .doctor-portal__record-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .doctor-portal__notes {
+    margin-top: 0.75rem;
+    width: 100%;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+  .doctor-portal__notes:focus {
+    box-shadow: 0 0 0 2px var(--primary-300);
+    outline-style: none;
+  }
+
+  .doctor-portal__actions {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .doctor-portal__join-video-call-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--info-600);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .doctor-portal__join-video-call-link:hover {
+      background-color: var(--info-700);
+    }
+  }
+
+  .doctor-portal__view-prescription-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--success-700);
+  }
+  @media (hover: hover) {
+    .doctor-portal__view-prescription-link:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .doctor-portal__edit-prescription-button {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--success-300);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--success-700);
+  }
+  @media (hover: hover) {
+    .doctor-portal__edit-prescription-button:hover {
+      background-color: var(--success-50);
+    }
+  }
+
+  .doctor-portal__save-notes-button {
+    border-radius: var(--radius-md);
+    background-color: var(--neutral-800);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--white);
+  }
+  .doctor-portal__save-notes-button:disabled {
+    opacity: 60%;
+  }
+
+  .doctor-portal__completed-button {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--info-300);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--info-700);
+  }
+  @media (hover: hover) {
+    .doctor-portal__completed-button:hover {
+      background-color: var(--info-50);
+    }
+  }
+  .doctor-portal__completed-button:disabled {
+    opacity: 60%;
+  }
+
+  .doctor-portal__no-show-button {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-600);
+  }
+  @media (hover: hover) {
+    .doctor-portal__no-show-button:hover {
+      background-color: var(--neutral-50);
+    }
+  }
+  .doctor-portal__no-show-button:disabled {
+    opacity: 60%;
+  }
+
+  .doctor-portal__undo-button {
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-500);
+  }
+  @media (hover: hover) {
+    .doctor-portal__undo-button:hover {
+      text-decoration-line: underline;
+    }
+  }
+}

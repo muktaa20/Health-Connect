@@ -1,8 +1,9 @@
+// Keep this first: it sets the order in which the style layers apply.
+import "./index.css";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./Components/Common/Navbar";
 import Footer from "./Components/Common/Footer";
-import "./index.css";
 import Home from "./Components/HomePage/Home";
 import Doctors from "./Components/Pages/Doctors";
 import About from "./Components/Pages/About";
@@ -13,6 +14,16 @@ import Departments from "./Components/Pages/Departments";
 import News from "./Components/Pages/News";
 import DoctorDetails from "./Components/Pages/DoctorDetails";
 import Appointments from "./Components/Pages/Appointments";
+import Profile from "./Components/Pages/Profile";
+import ForgotPassword from "./Components/Pages/ForgotPassword";
+import Admin from "./Components/Pages/Admin";
+import Records from "./Components/Pages/Records";
+import DoctorPortal from "./Components/Pages/DoctorPortal";
+import Prescription from "./Components/Pages/Prescription";
+import JoinAsDoctor from "./Components/Pages/JoinAsDoctor";
+import Notifications from "./Components/Pages/Notifications";
+import FindDoctor from "./Components/Pages/FindDoctor";
+import NotFound from "./Components/Pages/NotFound";
 
 const MainLayout = ({ children }) => (
   <>
@@ -85,6 +96,70 @@ function App() {
       />
 
       <Route
+        path="/prescription/:id"
+        element={
+          <MainLayout>
+            <Prescription />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/find-doctor"
+        element={
+          <MainLayout>
+            <FindDoctor />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/notifications"
+        element={
+          <MainLayout>
+            <Notifications />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/join-as-doctor"
+        element={
+          <MainLayout>
+            <JoinAsDoctor />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/doctor-portal"
+        element={
+          <MainLayout>
+            <DoctorPortal />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/records"
+        element={
+          <MainLayout>
+            <Records />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <MainLayout>
+            <Admin />
+          </MainLayout>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <MainLayout>
+            <Profile />
+          </MainLayout>
+        }
+      />
+      <Route
         path="/appointments"
         element={
           <MainLayout>
@@ -97,6 +172,14 @@ function App() {
         element={
           <AuthLayout>
             <Signin />
+          </AuthLayout>
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          <AuthLayout>
+            <ForgotPassword />
           </AuthLayout>
         }
       />
@@ -116,11 +199,12 @@ function App() {
           </MainLayout>
         }
       />
+      {/* Any other address */}
       <Route
-        path="/news"
+        path="*"
         element={
           <MainLayout>
-            <News />
+            <NotFound />
           </MainLayout>
         }
       />

@@ -1,0 +1,27 @@
+@layer components {
+  .home-offer__details {
+    margin-top: 2rem;
+    font-size: 15px;
+    line-height: 1.625;
+  }
+  :where(.home-offer__details > :not(:last-child)) {
+    margin-block-start: 0;
+    margin-block-end: 1.5rem;
+  }
+
+  .home-offer__detail-value {
+    margin-top: 0.25rem;
+    color: var(--neutral-700);
+  }
+
+  .home-offer__detail-link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--neutral-400);
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .home-offer__detail-link:hover {
+      text-decoration-color: var(--neutral-900);
+    }
+  }
+}

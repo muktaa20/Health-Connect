@@ -1,0 +1,311 @@
+@layer components {
+  .find-doctor__urgency--soon {
+    color: var(--warning-800);
+  }
+
+  .find-doctor__urgency--routine {
+    color: var(--success-800);
+  }
+
+  .find-doctor__emergency {
+    margin-top: 1.5rem;
+    border-left-style: solid;
+    border-left-width: 2px;
+    border-color: var(--primary-700);
+    padding-left: 1rem;
+    font-size: 15px;
+    color: var(--neutral-700);
+  }
+
+  .find-doctor__emergency-link {
+    font-weight: 600;
+    color: var(--primary-700);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  .find-doctor__result {
+    margin-top: 2.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .find-doctor__question {
+    margin-top: 0.25rem;
+    font-size: var(--font-size-lg);
+    line-height: 1.5556;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    color: var(--neutral-950);
+  }
+
+  .find-doctor__form {
+    margin-top: 2.5rem;
+  }
+
+  .find-doctor__label {
+    display: block;
+    font-weight: 500;
+    color: var(--neutral-900);
+  }
+
+  .find-doctor__textarea {
+    margin-top: 0.5rem;
+    display: block;
+    width: 100%;
+    resize: none;
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--neutral-300);
+    background-color: var(--white);
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+  }
+  .find-doctor__textarea::placeholder {
+    color: var(--neutral-400);
+  }
+  .find-doctor__textarea:focus {
+    border-color: var(--neutral-800);
+    outline-style: none;
+  }
+
+  .find-doctor__error {
+    margin-top: 0.5rem;
+    font-size: 15px;
+    color: var(--primary-700);
+  }
+
+  .find-doctor__form-actions {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: 0.5rem;
+  }
+
+  .find-doctor__start-over-button {
+    font-size: 15px;
+    color: var(--neutral-600);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .find-doctor__start-over-button:hover {
+      color: var(--neutral-950);
+    }
+  }
+
+  .find-doctor__common-problems {
+    margin-top: 3rem;
+  }
+
+  .find-doctor__problem-list {
+    margin-top: 1rem;
+    display: grid;
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-300);
+  }
+  @media (min-width: 40rem) {
+    .find-doctor__problem-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+    }
+  }
+
+  .find-doctor__row {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-color: var(--neutral-200);
+  }
+
+  .find-doctor__problem-button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+    text-align: left;
+    color: var(--neutral-900);
+  }
+  @media (hover: hover) {
+    .find-doctor__problem-button:hover {
+      color: var(--primary-700);
+    }
+  }
+
+  .find-doctor__problem-arrow {
+    flex-shrink: 0;
+    color: var(--neutral-400);
+  }
+  @media (hover: hover) {
+    .find-doctor__problem-button:hover .find-doctor__problem-arrow {
+      color: var(--primary-700);
+    }
+  }
+
+  .find-doctor__disclaimer {
+    margin-top: 3rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-500);
+  }
+
+  .find-doctor__urgent {
+    margin-top: 1.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--primary-700);
+    padding: 1.25rem;
+    color: var(--white);
+  }
+
+  .find-doctor__urgent-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-2xl);
+    line-height: 1.3334;
+  }
+
+  .find-doctor__urgent-advice {
+    margin-top: 0.5rem;
+  }
+
+  .find-doctor__urgent-call-link {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--white);
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-700);
+  }
+  @media (hover: hover) {
+    .find-doctor__urgent-call-link:hover {
+      background-color: var(--primary-50);
+    }
+  }
+
+  .find-doctor__suggestion {
+    margin-top: 1.25rem;
+  }
+
+  .find-doctor__urgency-label {
+    margin-top: 0.25rem;
+    font-weight: 600;
+  }
+
+  .find-doctor__summary {
+    margin-top: 0.75rem;
+    color: var(--neutral-700);
+  }
+
+  .find-doctor__advice {
+    margin-top: 0.5rem;
+    white-space: pre-wrap;
+    color: var(--neutral-700);
+  }
+
+  .find-doctor__doctors {
+    margin-top: 1.5rem;
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-300);
+  }
+
+  .find-doctor__doctor-link {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    padding-block: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .find-doctor__doctor-link {
+      grid-template-columns: 3.5rem 1fr auto;
+    }
+  }
+
+  .find-doctor__doctor-photo {
+    grid-row: span 2 / span 2;
+    height: 3.5rem;
+    width: 3.5rem;
+    border-radius: 9999px;
+    object-fit: cover;
+  }
+  @media (min-width: 40rem) {
+    .find-doctor__doctor-photo {
+      grid-row: span 1 / span 1;
+    }
+  }
+
+  .find-doctor__doctor-details {
+    min-width: 0;
+  }
+
+  .find-doctor__name-text {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    line-height: 1.4;
+    color: var(--neutral-950);
+  }
+  @media (hover: hover) {
+    .find-doctor__doctor-link:hover .find-doctor__name-text {
+      color: var(--primary-700);
+    }
+  }
+
+  .find-doctor__doctor-rating {
+    white-space: nowrap;
+  }
+
+  .find-doctor__star-icon {
+    margin-top: -0.125rem;
+    display: inline;
+    fill: var(--warning-500);
+    color: var(--warning-500);
+  }
+
+  .find-doctor__doctor-booking {
+    font-size: 15px;
+  }
+  @media (min-width: 40rem) {
+    .find-doctor__doctor-booking {
+      text-align: right;
+    }
+  }
+
+  .find-doctor__doctor-next-slot {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  @media (min-width: 40rem) {
+    .find-doctor__doctor-next-slot {
+      justify-content: flex-end;
+    }
+  }
+
+  .find-doctor__login-prompt {
+    margin-top: 1.5rem;
+  }
+
+  .find-doctor__department-link {
+    margin-top: 1rem;
+    display: inline-block;
+    font-size: 15px;
+    color: var(--neutral-900);
+    text-decoration-line: underline;
+    text-decoration-color: var(--neutral-400);
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .find-doctor__department-link:hover {
+      text-decoration-color: var(--neutral-900);
+    }
+  }
+}
