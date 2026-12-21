@@ -1,92 +1,73 @@
 import React from "react";
-import { footerData } from "./FooterData";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Stethoscope } from "lucide-react";
+import "./Footer.css";
 
-const iconMap = {
-  MapPin: <MapPin className="w-4 h-4 mr-2 text-red-400" />,
-  Phone: <Phone className="w-4 h-4 mr-2 text-red-400" />,
-  Mail: <Mail className="w-4 h-4 mr-2 text-red-400" />,
-};
+const COLUMNS = [
+  {
+    title: "For patients",
+    links: [
+      ["Find a doctor", "/doctors"],
+      ["Not sure who to see?", "/find-doctor"],
+      ["Departments", "/department"],
+      ["My appointments", "/appointments"],
+      ["Medical records", "/records"],
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      ["About us", "/about"],
+      ["Clinic news", "/news"],
+      ["Contact", "/contact"],
+      ["Join as a doctor", "/join-as-doctor"],
+    ],
+  },
+];
 
-const Footer = () => {
-  return (
-    <footer className="bg-[#0f172a] text-white py-10 px-5 md:px-20">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        {/* Branding & Subscribe */}
-        <div>
-          <h2 className="text-xl font-bold mb-2">Health Connect</h2>
-          <div className="flex border border-gray-400 rounded-full overflow-hidden max-w-xs">
-            <input
-              type="email"
-              placeholder="Email"
-              className="px-4 py-2 bg-transparent outline-none flex-1"
-            />
-            <button className="bg-red-500 sm:text-small px-4 text-white">
-              SUBSCRIBE
-            </button>
-          </div>
-          <div className="flex gap-4 mt-4">
-            <i className="fab fa-facebook-f"></i>
-            <i className="fab fa-twitter"></i>
-            <i className="fab fa-instagram"></i>
-          </div>
-        </div>
-
-        {/* Company */}
-        <div>
-          <h3 className="font-semibold mb-2">Company</h3>
-          <ul className="space-y-1">
-            {footerData.company.map((item) => (
-              <li key={item} className="hover:underline cursor-pointer">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h3 className="font-semibold mb-2">Quick Links</h3>
-          <ul className="space-y-1">
-            {footerData.quickLinks.map((item) => (
-              <li key={item} className="hover:underline cursor-pointer">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Contact Us */}
-        <div>
-          <h3 className="font-semibold mb-2">Contact Us</h3>
-          <ul className="space-y-2">
-            {footerData.contact.map(({ icon, text }, index) => (
-              <li key={index} className="flex items-start">
-                {iconMap[icon]}
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="mt-10 flex flex-col md:flex-row justify-between text-sm text-gray-400 border-t border-gray-700 pt-4">
-        <p>© 2024 All Rights Reserved</p>
-        <p>
-          Made with <span className="text-red-400">❤️</span> by Health Connect
-        </p>
-        <p>
-          <a href="#" className="hover:underline">
-            Terms & Use
-          </a>{" "}
-          ·{" "}
-          <a href="#" className="hover:underline">
-            Privacy Policy
-          </a>
+const Footer = () => (
+  <footer className="footer__footer">
+    <div className="footer__columns">
+      <div>
+        <Link to="/" className="footer__logo">
+          <Stethoscope className="text-accent" size={20} /> Health Connect
+        </Link>
+        <p className="footer__tagline">A small multi-speciality clinic on MG Road. Book a visit online, or call reception.</p>
+        <p className="footer__emergency">
+          Emergency? <a href="tel:112" className="footer__emergency-link">Call 112</a>
         </p>
       </div>
-    </footer>
-  );
-};
+
+      {COLUMNS.map((col) => (
+        <nav key={col.title} aria-label={col.title}>
+          <h3 className="footer__column-heading">{col.title}</h3>
+          <ul className="footer__links">
+            {col.links.map(([label, to]) => (
+              <li key={to}>
+                <Link to={to} className="footer__nav-link">{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <div>
+        <h3 className="footer__column-heading">Contact us</h3>
+        <ul className="footer__contact-list">
+          <li>Health Connect Clinic<br />MG Road, Pune</li>
+          <li><a href="tel:+919876543210" className="footer__contact-link">+91 98765 43210</a></li>
+          <li><a href="mailto:support@healthconnect.in" className="footer__email-link">support@healthconnect.in</a></li>
+          <li>Mon–Sat, 9 am – 7 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div className="footer__bottom">
+      <div className="footer__bottom-row">
+        <p>© {new Date().getFullYear()} Health Connect. All rights reserved.</p>
+        <p>Health Connect doesn't replace emergency care or your doctor's advice.</p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

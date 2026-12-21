@@ -1,0 +1,90 @@
+@layer components {
+  .home-popular-departments__list {
+    margin-top: 2rem;
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-300);
+  }
+
+  .home-popular-departments__loading-item {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-color: var(--neutral-200);
+    padding-block: 1.25rem;
+  }
+
+  .home-popular-departments__skeleton-name {
+    height: 1.25rem;
+    width: 33.33333%;
+  }
+
+  .home-popular-departments__skeleton-detail {
+    margin-top: 0.5rem;
+    height: 0.75rem;
+    width: 66.66667%;
+  }
+
+  .home-popular-departments__department {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-color: var(--neutral-200);
+  }
+
+  .home-popular-departments__department-link {
+    display: block;
+    padding-block: 1rem;
+  }
+
+  .home-popular-departments__department-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .home-popular-departments__title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-xl);
+    line-height: 1.4;
+    color: var(--neutral-950);
+  }
+  @media (hover: hover) {
+    .home-popular-departments__department-link:hover .home-popular-departments__title {
+      color: var(--primary-700);
+    }
+  }
+
+  .home-popular-departments__department-fee {
+    flex-shrink: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-600);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-popular-departments__department-doctors {
+    margin-top: 0.125rem;
+    display: block;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    color: var(--neutral-500);
+  }
+
+  .home-popular-departments__page {
+    margin-inline: auto;
+    max-width: 48rem;
+    padding-inline: 1rem;
+    padding-top: 7rem;
+    padding-bottom: 4rem;
+  }
+  @media (min-width: 40rem) {
+    .home-popular-departments__page {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .home-popular-departments__page {
+      padding-top: 8rem;
+    }
+  }
+}

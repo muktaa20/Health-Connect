@@ -1,76 +1,59 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faMicroscope,
-  faUserMd,
-  faClipboardCheck,
-  faHeartbeat,
-} from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
+import "./Offer.css";
 
-const services = [
-  {
-    icon: faMicroscope,
-    title: "Advanced equipment",
-    description:
-      "State-of-the-art medical equipment for accurate diagnostics and treatment.",
-  },
-  {
-    icon: faUserMd,
-    title: "Qualified doctors",
-    description:
-      "Our team includes highly qualified and experienced medical professionals.",
-  },
-  {
-    icon: faClipboardCheck,
-    title: "Certified services",
-    description:
-      "All services are certified to ensure the highest quality standards.",
-  },
-  {
-    icon: faHeartbeat,
-    title: "Emergency care",
-    description:
-      "24/7 emergency services to provide urgent care when you need it most.",
-  },
-];
+// Practical information, the way a clinic would put it on its own site.
+const Offer = () => (
+  <section aria-labelledby="visiting">
+    <h2 id="visiting" className="section-title">Visiting the clinic</h2>
 
-const OfferCard = ({ icon, title, description }) => (
-  <div
-    className="bg-white p-6 rounded-xl shadow-md flex flex-col items-center text-center hover:shadow-lg transition"
-    role="region"
-    aria-label={title}
-  >
-    <FontAwesomeIcon icon={icon} className="text-4xl text-red-500 mb-4" />
-    <h3 className="text-xl font-semibold text-gray-800 mb-2">{title}</h3>
-    <p className="text-gray-600 text-sm">{description}</p>
-  </div>
+    <dl className="home-offer__details">
+      <div>
+        <dt className="strong-text">Where</dt>
+        <dd className="home-offer__detail-value">
+          Health Connect Clinic, MG Road, Pune. Reception is on the ground floor; parking is behind the building.
+        </dd>
+      </div>
+      <div>
+        <dt className="strong-text">Hours</dt>
+        <dd className="home-offer__detail-value">
+          Each doctor keeps their own hours, shown on their page. Reception is open Monday to Saturday, 9 am to 7 pm.
+        </dd>
+      </div>
+      <div>
+        <dt className="strong-text">Paying</dt>
+        <dd className="home-offer__detail-value">
+          The fee is on each doctor's page. Pay online when you book, or by cash, card or UPI at the desk.
+        </dd>
+      </div>
+      <div>
+        <dt className="strong-text">Cancelling</dt>
+        <dd className="home-offer__detail-value">
+          Cancel or move your visit from{" "}
+          <Link to="/appointments" className="home-offer__detail-link">
+            My appointments
+          </Link>
+          . Online payments are refunded in full if you cancel at least 4 hours before.
+        </dd>
+      </div>
+      <div>
+        <dt className="strong-text">Video visits</dt>
+        <dd className="home-offer__detail-value">
+          The call link appears in your appointment 10 minutes before the start. A phone with a camera is enough.
+        </dd>
+      </div>
+      <div>
+        <dt className="strong-text">Bring</dt>
+        <dd className="home-offer__detail-value">
+          Any old prescriptions or reports. You can also upload them to{" "}
+          <Link to="/records" className="home-offer__detail-link">
+            your records
+          </Link>{" "}
+          beforehand so the doctor can see them.
+        </dd>
+      </div>
+    </dl>
+  </section>
 );
-
-const Offer = () => {
-  return (
-    <section className="bg-gray-50 py-12 px-4">
-      <div className="max-w-6xl mx-auto text-center mb-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-          What We Offer
-        </h2>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-          Explore the top healthcare features that make our services reliable
-          and trusted by thousands.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        {services.map((service, index) => (
-          <OfferCard
-            key={index}
-            icon={service.icon}
-            title={service.title}
-            description={service.description}
-          />
-        ))}
-      </div>
-    </section>
-  );
-};
 
 export default Offer;

@@ -1,0 +1,146 @@
+@layer components {
+  .footer__footer {
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-800);
+    background-color: var(--neutral-950);
+    color: var(--neutral-400);
+  }
+  @media print {
+    .footer__footer {
+      display: none;
+    }
+  }
+
+  .footer__columns {
+    margin-inline: auto;
+    display: grid;
+    max-width: 72rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding-inline: 1rem;
+    padding-block: 3rem;
+  }
+  @media (min-width: 40rem) {
+    .footer__columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .footer__columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    line-height: 1.5556;
+    color: var(--white);
+  }
+
+  .footer__tagline {
+    margin-top: 0.75rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.625;
+  }
+
+  .footer__emergency {
+    margin-top: 1.25rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+
+  .footer__emergency-link {
+    font-weight: 500;
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .footer__emergency-link:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .footer__column-heading {
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .footer__links {
+    margin-top: 1rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+  :where(.footer__links > :not(:last-child)) {
+    margin-block-start: 0;
+    margin-block-end: 0.625rem;
+  }
+
+  .footer__nav-link {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  @media (hover: hover) {
+    .footer__nav-link:hover {
+      color: var(--white);
+    }
+  }
+
+  .footer__contact-list {
+    margin-top: 1rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+  :where(.footer__contact-list > :not(:last-child)) {
+    margin-block-start: 0;
+    margin-block-end: 0.75rem;
+  }
+
+  @media (hover: hover) {
+    .footer__contact-link:hover {
+      color: var(--white);
+    }
+  }
+
+  .footer__email-link {
+    word-break: break-all;
+  }
+  @media (hover: hover) {
+    .footer__email-link:hover {
+      color: var(--white);
+    }
+  }
+
+  .footer__bottom {
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-800);
+  }
+
+  .footer__bottom-row {
+    margin-inline: auto;
+    display: flex;
+    max-width: 72rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 1rem;
+    padding-block: 1.25rem;
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+    color: var(--neutral-500);
+  }
+  @media (min-width: 40rem) {
+    .footer__bottom-row {
+      flex-direction: row;
+      padding-inline: 1.5rem;
+    }
+  }
+}

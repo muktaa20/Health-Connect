@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { BadgeCheck } from "lucide-react";
+import "./About.css";
 
 const checklistItems = [
   "State-of-the-art medical facilities and equipment.",
@@ -21,46 +22,46 @@ const About = () => {
   const toggleDetails = () => setShowMore((prev) => !prev);
 
   return (
-    <div className="flex flex-col md:flex-row items-center md:px-6 mb-20 mt-20 pt-10 w-3/4 mx-auto">
+    <div className="home-about__layout">
 
       {/* Left Image Section */}
-      <div className="md:w-1/2 mb-8 md:mb-0 justify-center ">
-        <div className="relative">
+      <div className="home-about__photos">
+        <div className="home-about__photo-stack">
           <img
             src="https://media.istockphoto.com/id/1077729946/photo/young-woman-lies-with-closed-eyes-cosmetologist-making-procedur.jpg?s=612x612&w=0&k=20&c=M-4YOnC0CKOLxUyaTAKMxASozks7UTiNAEdXhmyykb4="
             alt="about1.webp"
-            className="w-full h-auto rounded-lg shadow-lg"
+            className="home-about__photo-back"
           />
           <img
             src="https://media.istockphoto.com/id/1077729946/photo/young-woman-lies-with-closed-eyes-cosmetologist-making-procedur.jpg?s=612x612&w=0&k=20&c=M-4YOnC0CKOLxUyaTAKMxASozks7UTiNAEdXhmyykb4="
             alt="about2.webp"
-            className="w-full h-auto rounded-lg shadow-lg absolute top-20 left-20 border-4 border-white hidden md:flex"
+            className="home-about__photo-front"
           />
         </div>
       </div>
 
       {/* Right Text Section */}
-      <div className="w-full md:w-1/2 text-center md:text-left md:ml-28">
-        <h4 className="text-red-500 font-semibold text-sm uppercase mb-2">
+      <div className="home-about__content">
+        <h4 className="home-about__eyebrow">
           Welcome to the Health Connect
         </h4>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        <h2 className="home-about__title">
           Best Care For Your Good Health
         </h2>
-        <p className="text-gray-600 mb-6">
+        <p className="home-about__intro">
           At Health Connect, we prioritize compassionate, personalized care that
           meets the unique needs of every patient. Our team of experienced
           professionals is committed to providing the highest quality medical
           services, ensuring you receive the best care possible.
         </p>
 
-        <ul className="space-y-3 mb-6 text-gray-600 text-left">
+        <ul className="home-about__points">
           {checklistItems.map((item, index) => (
             <li
               key={index}
-              className="flex items-center text-[14px] md:text-[16px]"
+              className="home-about__point"
             >
-              <BadgeCheck className="text-red-500 md:mr-3 mr-1" />
+              <BadgeCheck className="home-about__point-icon" />
               {item}
             </li>
           ))}
@@ -69,9 +70,9 @@ const About = () => {
             extraChecklistItems.map((item, index) => (
               <li
                 key={index}
-                className="flex items-center text-[14px] md:text-[16px]"
+                className="home-about__point"
               >
-                <BadgeCheck className="text-red-500 md:mr-3 mr-1" />
+                <BadgeCheck className="home-about__point-icon" />
                 {item}
               </li>
             ))}
@@ -79,7 +80,7 @@ const About = () => {
 
         <button
           onClick={toggleDetails}
-          className="px-6 py-3 bg-red-500 text-white font-semibold rounded-md transition duration-300"
+          className="home-about__details-button"
         >
           {showMore ? "Hide Details" : "Explore Details"}
         </button>

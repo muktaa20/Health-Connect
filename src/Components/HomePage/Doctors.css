@@ -1,0 +1,133 @@
+@layer components {
+  .home-doctors__section {
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-200);
+    background-color: var(--neutral-50);
+    padding-block: 4rem;
+  }
+  @media (min-width: 48rem) {
+    .home-doctors__section {
+      padding-block: 6rem;
+    }
+  }
+
+  .home-doctors__container {
+    margin-inline: auto;
+    max-width: 72rem;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .home-doctors__container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .home-doctors__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .home-doctors__heading {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--neutral-950);
+  }
+
+  .home-doctors__all-doctors-link {
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    font-weight: 500;
+    color: var(--neutral-900);
+    text-decoration-line: underline;
+    text-decoration-color: var(--neutral-300);
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .home-doctors__all-doctors-link:hover {
+      text-decoration-color: var(--neutral-900);
+    }
+  }
+
+  .home-doctors__grid {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1px;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--neutral-200);
+    background-color: var(--neutral-200);
+  }
+  @media (min-width: 40rem) {
+    .home-doctors__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .home-doctors__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .home-doctors__loading-card {
+    height: 13rem;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    background-color: var(--white);
+  }
+
+  .home-doctors__doctor-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    padding: 1.5rem;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  @media (hover: hover) {
+    .home-doctors__doctor-card:hover {
+      background-color: var(--neutral-50);
+    }
+  }
+
+  .home-doctors__doctor-photo {
+    height: 3.5rem;
+    width: 3.5rem;
+    border-radius: 9999px;
+    object-fit: cover;
+  }
+
+  .home-doctors__doctor-name {
+    margin-top: 1rem;
+    font-weight: 500;
+    color: var(--neutral-950);
+    text-underline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .home-doctors__doctor-card:hover .home-doctors__doctor-name {
+      text-decoration-line: underline;
+    }
+  }
+
+  .home-doctors__doctor-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+  }
+
+  .home-doctors__doctor-fee {
+    font-weight: 500;
+    color: var(--neutral-950);
+    font-variant-numeric: tabular-nums;
+  }
+}

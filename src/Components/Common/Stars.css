@@ -1,0 +1,24 @@
+@layer components {
+  .stars__rating {
+    display: inline-flex;
+  }
+
+  .stars__star--filled {
+    fill: var(--warning-400);
+    color: var(--warning-400);
+  }
+
+  .stars__star--empty {
+    color: var(--neutral-300);
+  }
+
+  .stars__input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .stars__star-button {
+    padding: 0.25rem;
+  }
+}

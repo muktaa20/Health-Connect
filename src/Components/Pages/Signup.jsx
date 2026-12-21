@@ -1,6 +1,9 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import doc from "../../assets/doc.jpg";
+import { API_URL } from "../../config";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import AuthShell, { Field, FormMessage, SubmitButton } from "../Common/AuthShell";
+import { nameError, usernameError, emailError, passwordError, firstError, PASSWORD_HINT } from "../../validation";
+import "./Signup.css";
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -11,17 +14,51 @@ const Signup = () => {
   const [showOTPForm, setShowOTPForm] = useState(false);
   const [otp, setOtp] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [infoMsg, setInfoMsg] = useState("");
+  const [cooldown, setCooldown] = useState(0); // seconds until "Resend code" is allowed
 
   const navigate = useNavigate();
+  const { state } = useLocation(); // { from }, passed on to the login page
+
+  // Start the 60-second wait when the code form opens, then count down.
+  useEffect(() => {
+    if (showOTPForm) setCooldown(60);
+  }, [showOTPForm]);
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
+
+  const handleResend = async () => {
+    setErrorMsg("");
+    setInfoMsg("");
+    try {
+      const res = await fetch(`${API_URL}/auth/resend-verification`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const text = await res.text();
+      if (!res.ok) return setErrorMsg(text || "Could not resend the code.");
+      setOtp("");
+      setInfoMsg(text);
+      setCooldown(60);
+    } catch {
+      setErrorMsg("Network error. Please try again.");
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setErrorMsg("");
+    const problem = firstError(nameError(name, "Full name"), usernameError(username), emailError(email), passwordError(password));
+    if (problem) return setErrorMsg(problem);
+    setLoading(true);
 
     try {
       const response = await fetch(
-        "https://backend-health-connect.vercel.app/auth/signup",
+        API_URL + "/auth/signup",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -57,7 +94,7 @@ const Signup = () => {
 
     try {
       const response = await fetch(
-        "https://backend-health-connect.vercel.app/auth/verify-email",
+        API_URL + "/auth/verify-email",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -69,8 +106,8 @@ const Signup = () => {
       );
 
       if (response.ok) {
-        alert("Email verified successfully!");
-        navigate("/signin");
+        setInfoMsg("Email verified! Taking you to log in...");
+        setTimeout(() => navigate("/signin", { state }), 1200);
       } else {
         const text = await response.text();
         setErrorMsg(text || "Invalid OTP. Try again.");
@@ -83,108 +120,63 @@ const Signup = () => {
     }
   };
 
+  const alertBox = <FormMessage error={errorMsg} info={infoMsg} />;
+
   return (
-    <div className="flex min-h-screen">
-      <div className="hidden md:block md:w-1/2 h-screen">
-        <img
-          className="w-[500px] h-[700px] object-contain mx-auto my-auto"
-          src={doc}
-          alt="Doctor"
-        />
-      </div>
-
-      <div className="w-full md:w-1/2 flex flex-col items-center justify-center p-8 md:p-12 bg-white">
-        <div className="w-full max-w-lg text-center">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">
-            Welcome to HealthConnect
-          </h1>
-          <p className="text-gray-600 mb-6">
-            {showOTPForm
-              ? "Enter the OTP sent to your email"
-              : "Create your account and start your healthcare journey"}
-          </p>
-        </div>
-
-        {errorMsg && <p className="text-red-500 text-center mb-4">{errorMsg}</p>}
-
-        {!showOTPForm ? (
-          <form
-            onSubmit={handleSubmit}
-            className="w-full md:w-3/4 shadow-lg p-8 space-y-4"
-          >
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Full Name"
-              className="w-full px-4 py-3 border rounded-md focus:outline-none"
-              required
-            />
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Username"
-              className="w-full px-4 py-3 border rounded-md focus:outline-none"
-              required
-            />
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email"
-              className="w-full px-4 py-3 border rounded-md focus:outline-none"
-              required
-            />
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              className="w-full px-4 py-3 border rounded-md focus:outline-none"
-              required
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 bg-red-500 text-white rounded-md hover:bg-red-600 transition"
-            >
-              {loading ? "Signing up..." : "Sign Up"}
-            </button>
-          </form>
-        ) : (
-          <form
-            onSubmit={handleVerifyOtp}
-            className="space-y-4 shadow-lg p-10 w-full max-w-md"
-          >
-            <input
-              type="text"
-              placeholder="Enter OTP"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              className="w-full px-4 py-3 border rounded-md focus:outline-none"
-              required
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition"
-            >
-              {loading ? "Verifying..." : "Verify OTP"}
-            </button>
-          </form>
-        )}
-
-        {!showOTPForm && (
-          <p className="mt-6 text-gray-600 text-center">
+    <AuthShell
+      title={showOTPForm ? "Check your email" : "Create your account"}
+      subtitle={showOTPForm ? `We sent a 6-digit code to ${email}. Enter it below to verify your email.` : "It takes less than a minute. Free for patients."}
+      footer={
+        !showOTPForm && (
+          <>
             Already have an account?{" "}
-            <a href="/signin" className="text-red-500 hover:underline">
-              Log In
-            </a>
+            <Link to="/signin" state={state} className="link-brand">
+              Log in
+            </Link>
+          </>
+        )
+      }
+    >
+      {!showOTPForm ? (
+        <form onSubmit={handleSubmit} className="signup__form">
+          {alertBox}
+          <Field label="Full name" id="name" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} />
+          <Field label="Username" id="username" autoComplete="username" required value={username} onChange={(e) => setUsername(e.target.value)} hint="You'll use this to log in." />
+          <Field label="Email" id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Field label="Password" id="password" type="password" autoComplete="new-password" required minLength={8} maxLength={72} title={PASSWORD_HINT} value={password} onChange={(e) => setPassword(e.target.value)} hint={PASSWORD_HINT} />
+          <SubmitButton busy={loading} busyText="Creating account…">Create account</SubmitButton>
+          <p className="signup__terms">By creating an account you agree to our terms and privacy policy.</p>
+        </form>
+      ) : (
+        <form onSubmit={handleVerifyOtp} className="signup__form">
+          {alertBox}
+          <div>
+            <label htmlFor="otp" className="signup__code-label">Verification code</label>
+            <input
+              id="otp"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              required
+              value={otp}
+              onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+              className="signup__code-input"
+            />
+          </div>
+          <SubmitButton busy={loading} disabled={otp.length < 6} busyText="Verifying…">Verify email</SubmitButton>
+          <p className="signup__resend">
+            Didn't get the code? Check spam, or{" "}
+            {cooldown > 0 ? (
+              <span className="text-faint">resend in {cooldown}s</span>
+            ) : (
+              <button type="button" onClick={handleResend} className="link-brand">
+                resend it
+              </button>
+            )}
           </p>
-        )}
-      </div>
-    </div>
+        </form>
+      )}
+    </AuthShell>
   );
 };
 

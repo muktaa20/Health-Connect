@@ -1,0 +1,61 @@
+@layer components {
+  .home__divider {
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-color: var(--neutral-200);
+  }
+
+  .home__departments-grid {
+    margin-inline: auto;
+    display: grid;
+    max-width: 72rem;
+    gap: 4rem;
+    padding-inline: 1rem;
+    padding-block: 4rem;
+  }
+  @media (min-width: 40rem) {
+    .home__departments-grid {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .home__departments-grid {
+      padding-block: 6rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .home__departments-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .home__departments {
+      grid-column: span 2 / span 2;
+    }
+  }
+
+  .home__photo-frame {
+    height: 13rem;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background-color: var(--neutral-200);
+  }
+  @media (min-width: 40rem) {
+    .home__photo-frame {
+      height: 18rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .home__photo-frame {
+      height: 24rem;
+    }
+  }
+
+  .home__photo {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "departments": [
+    {
+      "title": "Cardiology",
+      "icon": "faHeartPulse"
+    },
+    {
+      "title": "General Physician",
+      "icon": "faUserMd"
+    },
+    {
+      "title": "Dentistry",
+      "icon": "faTooth"
+    },
+    {
+      "title": "Ophthalmology",
+      "icon": "faEye"
+    },
+    {
+      "title": "Neurology",
+      "icon": "faBrain"
+    },
+    {
+      "title": "Vaccination",
+      "icon": "faSyringe"
+    }
+  ],
+  "doctors": [
+    {
+      "id": 1,
+      "_id": "1",
+      "name": "Dr. Asha Mehta",
+      "speciality": "Cardiology",
+      "degree": "MBBS, MD",
+      "experience": "4 Years",
+      "fees": 500,
+      "about": "Dr. Asha Mehta is an experienced cardiology specialist focused on patient-centred care.",
+      "image": "/doctor-photos/asha-mehta.webp",
+      "address": {
+        "line1": "Health Connect Clinic, MG Road, Pune"
+      },
+      "phone": "+91 20 4000 1001",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "09:00",
+        "end": "13:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 2,
+      "_id": "2",
+      "name": "Dr. Rohan Kapoor",
+      "speciality": "Cardiology",
+      "degree": "MBBS, MD",
+      "experience": "5 Years",
+      "fees": 600,
+      "about": "Dr. Rohan Kapoor is an experienced cardiology specialist focused on patient-centred care.",
+      "image": "/doctor-photos/rohan-kapoor.webp",
+      "address": {
+        "line1": "Health Connect Clinic, FC Road, Pune"
+      },
+      "phone": "+91 20 4000 1002",
+      "availability": {
+        "days": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "start": "14:00",
+        "end": "19:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 3,
+      "_id": "3",
+      "name": "Dr. Neha Joshi",
+      "speciality": "General Physician",
+      "degree": "MBBS, MD",
+      "experience": "6 Years",
+      "fees": 700,
+      "about": "Dr. Neha Joshi is an experienced general physician specialist focused on patient-centred care.",
+      "image": "/doctor-photos/neha-joshi.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Baner, Pune"
+      },
+      "phone": "+91 20 4000 1003",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "10:00",
+        "end": "17:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 4,
+      "_id": "4",
+      "name": "Dr. Vikram Rao",
+      "speciality": "General Physician",
+      "degree": "MBBS, MD",
+      "experience": "7 Years",
+      "fees": 800,
+      "about": "Dr. Vikram Rao is an experienced general physician specialist focused on patient-centred care.",
+      "image": "/doctor-photos/vikram-rao.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Kothrud, Pune"
+      },
+      "phone": "+91 20 4000 1004",
+      "availability": {
+        "days": [
+          2,
+          4,
+          6
+        ],
+        "start": "09:00",
+        "end": "14:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 5,
+      "_id": "5",
+      "name": "Dr. Priya Nair",
+      "speciality": "Dentistry",
+      "degree": "MBBS, MD",
+      "experience": "8 Years",
+      "fees": 900,
+      "about": "Dr. Priya Nair is an experienced dentistry specialist focused on patient-centred care.",
+      "image": "/doctor-photos/priya-nair.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Viman Nagar, Pune"
+      },
+      "phone": "+91 20 4000 1005",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "11:00",
+        "end": "18:00",
+        "slot_minutes": 30
+      },
+      "offers_video": false
+    },
+    {
+      "id": 6,
+      "_id": "6",
+      "name": "Dr. Arjun Desai",
+      "speciality": "Ophthalmology",
+      "degree": "MBBS, MD",
+      "experience": "9 Years",
+      "fees": 1000,
+      "about": "Dr. Arjun Desai is an experienced ophthalmology specialist focused on patient-centred care.",
+      "image": "/doctor-photos/arjun-desai.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Aundh, Pune"
+      },
+      "phone": "+91 20 4000 1006",
+      "availability": {
+        "days": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "start": "10:00",
+        "end": "16:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 7,
+      "_id": "7",
+      "name": "Dr. Kavya Iyer",
+      "speciality": "Neurology",
+      "degree": "MBBS, MD",
+      "experience": "10 Years",
+      "fees": 1100,
+      "about": "Dr. Kavya Iyer is an experienced neurology specialist focused on patient-centred care.",
+      "image": "/doctor-photos/kavya-iyer.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Hadapsar, Pune"
+      },
+      "phone": "+91 20 4000 1007",
+      "availability": {
+        "days": [
+          3,
+          4,
+          5,
+          6,
+          0
+        ],
+        "start": "12:00",
+        "end": "18:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 8,
+      "_id": "8",
+      "name": "Dr. Sameer Khan",
+      "speciality": "Vaccination",
+      "degree": "MBBS, MD",
+      "experience": "11 Years",
+      "fees": 1200,
+      "about": "Dr. Sameer Khan is an experienced vaccination specialist focused on patient-centred care.",
+      "image": "/doctor-photos/sameer-khan.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Wakad, Pune"
+      },
+      "phone": "+91 20 4000 1008",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "09:00",
+        "end": "12:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 9,
+      "_id": "9",
+      "name": "Dr. Meera Kulkarni",
+      "speciality": "Cardiology",
+      "degree": "MBBS, MD, DM (Cardiology)",
+      "experience": "14 Years",
+      "fees": 1200,
+      "about": "Dr. Meera Kulkarni sees patients with high blood pressure, palpitations and long-term heart conditions, and explains test results in plain language.",
+      "image": "/doctor-photos/meera-kulkarni.webp",
+      "address": {
+        "line1": "Health Connect Clinic, MG Road, Pune"
+      },
+      "phone": "+91 20 4000 1009",
+      "availability": {
+        "days": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "start": "10:00",
+        "end": "14:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 10,
+      "_id": "10",
+      "name": "Dr. Sanjay Bhosale",
+      "speciality": "Cardiology",
+      "degree": "MBBS, DNB (Cardiology)",
+      "experience": "18 Years",
+      "fees": 1400,
+      "about": "Dr. Sanjay Bhosale focuses on follow-up care after heart procedures and on managing cholesterol and blood pressure.",
+      "image": "/doctor-photos/sanjay-bhosale.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Baner, Pune"
+      },
+      "phone": "+91 20 4000 1010",
+      "availability": {
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "start": "16:00",
+        "end": "20:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 11,
+      "_id": "11",
+      "name": "Dr. Farah Sheikh",
+      "speciality": "Cardiology",
+      "degree": "MBBS, MD",
+      "experience": "7 Years",
+      "fees": 700,
+      "about": "Dr. Farah Sheikh runs preventive heart check-ups and helps patients build routines they can keep.",
+      "image": "/doctor-photos/farah-sheikh.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Viman Nagar, Pune"
+      },
+      "phone": "+91 20 4000 1011",
+      "availability": {
+        "days": [
+          2,
+          4,
+          6
+        ],
+        "start": "09:00",
+        "end": "13:00",
+        "slot_minutes": 20
+      },
+      "offers_video": true
+    },
+    {
+      "id": 12,
+      "_id": "12",
+      "name": "Dr. Anil Deshpande",
+      "speciality": "General Physician",
+      "degree": "MBBS, MD (Medicine)",
+      "experience": "22 Years",
+      "fees": 900,
+      "about": "Dr. Anil Deshpande looks after whole families, from seasonal fevers to diabetes and thyroid follow-ups.",
+      "image": "/doctor-photos/anil-deshpande.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Kothrud, Pune"
+      },
+      "phone": "+91 20 4000 1012",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": "09:00",
+        "end": "12:00",
+        "slot_minutes": 20
+      },
+      "offers_video": true
+    },
+    {
+      "id": 13,
+      "_id": "13",
+      "name": "Dr. Ritu Malhotra",
+      "speciality": "General Physician",
+      "degree": "MBBS, DNB (Family Medicine)",
+      "experience": "9 Years",
+      "fees": 600,
+      "about": "Dr. Ritu Malhotra sees everyday illnesses, skin and stomach complaints, and routine health check-ups.",
+      "image": "/doctor-photos/ritu-malhotra.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Aundh, Pune"
+      },
+      "phone": "+91 20 4000 1013",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "15:00",
+        "end": "20:00",
+        "slot_minutes": 20
+      },
+      "offers_video": true
+    },
+    {
+      "id": 14,
+      "_id": "14",
+      "name": "Dr. Joseph D'Souza",
+      "speciality": "General Physician",
+      "degree": "MBBS",
+      "experience": "5 Years",
+      "fees": 400,
+      "about": "Dr. Joseph D'Souza offers short, same-day visits for coughs, colds, fevers and minor infections.",
+      "image": "/doctor-photos/joseph-dsouza.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Hadapsar, Pune"
+      },
+      "phone": "+91 20 4000 1014",
+      "availability": {
+        "days": [
+          0,
+          1,
+          3,
+          5,
+          6
+        ],
+        "start": "10:00",
+        "end": "15:00",
+        "slot_minutes": 15
+      },
+      "offers_video": true
+    },
+    {
+      "id": 15,
+      "_id": "15",
+      "name": "Dr. Lakshmi Menon",
+      "speciality": "General Physician",
+      "degree": "MBBS, MD (Medicine)",
+      "experience": "13 Years",
+      "fees": 800,
+      "about": "Dr. Lakshmi Menon works with older patients and people managing more than one long-term condition.",
+      "image": "/doctor-photos/lakshmi-menon.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Wakad, Pune"
+      },
+      "phone": "+91 20 4000 1015",
+      "availability": {
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "17:00",
+        "end": "20:30",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 16,
+      "_id": "16",
+      "name": "Dr. Harsh Agarwal",
+      "speciality": "Dentistry",
+      "degree": "BDS, MDS",
+      "experience": "10 Years",
+      "fees": 800,
+      "about": "Dr. Harsh Agarwal treats cavities, root canals and broken teeth, and takes extra time with nervous patients.",
+      "image": "/doctor-photos/harsh-agarwal.webp",
+      "address": {
+        "line1": "Health Connect Clinic, FC Road, Pune"
+      },
+      "phone": "+91 20 4000 1016",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "10:00",
+        "end": "14:00",
+        "slot_minutes": 30
+      },
+      "offers_video": false
+    },
+    {
+      "id": 17,
+      "_id": "17",
+      "name": "Dr. Sneha Patil",
+      "speciality": "Dentistry",
+      "degree": "BDS",
+      "experience": "6 Years",
+      "fees": 500,
+      "about": "Dr. Sneha Patil provides cleanings, fillings and children's dental check-ups.",
+      "image": "/doctor-photos/sneha-patil.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Kothrud, Pune"
+      },
+      "phone": "+91 20 4000 1017",
+      "availability": {
+        "days": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "start": "15:00",
+        "end": "20:00",
+        "slot_minutes": 30
+      },
+      "offers_video": false
+    },
+    {
+      "id": 18,
+      "_id": "18",
+      "name": "Dr. Imran Qureshi",
+      "speciality": "Dentistry",
+      "degree": "BDS, MDS (Orthodontics)",
+      "experience": "12 Years",
+      "fees": 1100,
+      "about": "Dr. Imran Qureshi fits braces and clear aligners for teenagers and adults.",
+      "image": "/doctor-photos/imran-qureshi.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Baner, Pune"
+      },
+      "phone": "+91 20 4000 1018",
+      "availability": {
+        "days": [
+          2,
+          4,
+          6
+        ],
+        "start": "11:00",
+        "end": "17:00",
+        "slot_minutes": 45
+      },
+      "offers_video": false
+    },
+    {
+      "id": 19,
+      "_id": "19",
+      "name": "Dr. Pooja Shah",
+      "speciality": "Ophthalmology",
+      "degree": "MBBS, MS (Ophthalmology)",
+      "experience": "8 Years",
+      "fees": 700,
+      "about": "Dr. Pooja Shah does eye tests, and treats dry eyes, allergies and infections.",
+      "image": "/doctor-photos/pooja-shah.webp",
+      "address": {
+        "line1": "Health Connect Clinic, MG Road, Pune"
+      },
+      "phone": "+91 20 4000 1019",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "start": "09:30",
+        "end": "13:30",
+        "slot_minutes": 20
+      },
+      "offers_video": true
+    },
+    {
+      "id": 20,
+      "_id": "20",
+      "name": "Dr. Ganesh Pawar",
+      "speciality": "Ophthalmology",
+      "degree": "MBBS, DNB (Ophthalmology)",
+      "experience": "16 Years",
+      "fees": 1000,
+      "about": "Dr. Ganesh Pawar assesses cataracts and glaucoma and follows patients before and after surgery.",
+      "image": "/doctor-photos/ganesh-pawar.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Hadapsar, Pune"
+      },
+      "phone": "+91 20 4000 1020",
+      "availability": {
+        "days": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "start": "14:00",
+        "end": "18:00",
+        "slot_minutes": 30
+      },
+      "offers_video": false
+    },
+    {
+      "id": 21,
+      "_id": "21",
+      "name": "Dr. Ananya Bose",
+      "speciality": "Ophthalmology",
+      "degree": "MBBS, MS (Ophthalmology)",
+      "experience": "11 Years",
+      "fees": 900,
+      "about": "Dr. Ananya Bose sees children and adults with vision problems, squint and eye strain.",
+      "image": "/doctor-photos/ananya-bose.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Viman Nagar, Pune"
+      },
+      "phone": "+91 20 4000 1021",
+      "availability": {
+        "days": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "start": "10:00",
+        "end": "15:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 22,
+      "_id": "22",
+      "name": "Dr. Karthik Subramanian",
+      "speciality": "Neurology",
+      "degree": "MBBS, MD, DM (Neurology)",
+      "experience": "17 Years",
+      "fees": 1500,
+      "about": "Dr. Karthik Subramanian treats migraine, epilepsy and nerve pain, and coordinates long-term care.",
+      "image": "/doctor-photos/karthik-subramanian.webp",
+      "address": {
+        "line1": "Health Connect Clinic, MG Road, Pune"
+      },
+      "phone": "+91 20 4000 1022",
+      "availability": {
+        "days": [
+          1,
+          2,
+          4
+        ],
+        "start": "11:00",
+        "end": "16:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 23,
+      "_id": "23",
+      "name": "Dr. Nandini Ghosh",
+      "speciality": "Neurology",
+      "degree": "MBBS, MD, DM (Neurology)",
+      "experience": "12 Years",
+      "fees": 1300,
+      "about": "Dr. Nandini Ghosh sees patients with headaches, dizziness and memory concerns.",
+      "image": "/doctor-photos/nandini-ghosh.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Aundh, Pune"
+      },
+      "phone": "+91 20 4000 1023",
+      "availability": {
+        "days": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "start": "09:00",
+        "end": "13:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 24,
+      "_id": "24",
+      "name": "Dr. Rahul Chavan",
+      "speciality": "Neurology",
+      "degree": "MBBS, DNB (Neurology)",
+      "experience": "9 Years",
+      "fees": 1000,
+      "about": "Dr. Rahul Chavan focuses on numbness, tingling, tremor and recovery after a stroke.",
+      "image": "/doctor-photos/rahul-chavan.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Wakad, Pune"
+      },
+      "phone": "+91 20 4000 1024",
+      "availability": {
+        "days": [
+          1,
+          3,
+          5
+        ],
+        "start": "16:00",
+        "end": "20:00",
+        "slot_minutes": 30
+      },
+      "offers_video": true
+    },
+    {
+      "id": 25,
+      "_id": "25",
+      "name": "Dr. Deepa Krishnan",
+      "speciality": "Vaccination",
+      "degree": "MBBS, DCH",
+      "experience": "10 Years",
+      "fees": 500,
+      "about": "Dr. Deepa Krishnan gives childhood vaccines and helps parents catch up on missed doses.",
+      "image": "/doctor-photos/deepa-krishnan.webp",
+      "address": {
+        "line1": "Health Connect Clinic, Baner, Pune"
+      },
+      "phone": "+91 20 4000 1025",
+      "availability": {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "start": "10:00",
+        "end": "13:00",
+        "slot_minutes": 15
+      },
+      "offers_video": false
+    },
+    {
+      "id": 26,
+      "_id": "26",
+      "name": "Dr. Nikhil Jadhav",
+      "speciality": "Vaccination",
+      "degree": "MBBS, DPH",
+      "experience": "7 Years",
+      "fees": 400,
+      "about": "Dr. Nikhil Jadhav gives flu, travel and adult booster vaccines.",
+      "image": "/doctor-photos/nikhil-jadhav.webp",
+      "address": {
+        "line1": "Health Connect Clinic, FC Road, Pune"
+      },
+      "phone": "+91 20 4000 1026",
+      "availability": {
+        "days": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "start": "14:00",
+        "end": "18:00",
+        "slot_minutes": 15
+      },
+      "offers_video": false
+    }
+  ]
+}

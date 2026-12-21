@@ -4,9 +4,9 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['**/dist', '**/node_modules', '.vite'] },
   {
-    files: ['**/*.{js,jsx}'],
+    files: ['src/**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -28,6 +28,17 @@ export default [
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    // The server, its tests and the build config run in Node, not the browser.
+    files: ['Backend/**/*.js', '*.config.js'],
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
+    rules: {
+      ...js.configs.recommended.rules,
+      // Express only treats a function as an error handler if it lists all four arguments.
+      // { secret, ...rest } is how private fields are left out of a response.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^next$', ignoreRestSiblings: true }],
     },
   },
 ]

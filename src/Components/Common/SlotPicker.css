@@ -1,0 +1,93 @@
+@layer components {
+  .slot-picker__days {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .slot-picker__day {
+    width: 4rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg);
+    border-style: solid;
+    border-width: 1px;
+    padding-block: 0.5rem;
+    text-align: center;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  .slot-picker__choice--selected {
+    border-color: var(--primary-500);
+    background-color: var(--primary-500);
+    color: var(--white);
+  }
+
+  .slot-picker__choice--available {
+    background-color: var(--white);
+  }
+  @media (hover: hover) {
+    .slot-picker__choice--available:hover {
+      border-color: var(--primary-400);
+    }
+  }
+
+  .slot-picker__day--closed {
+    cursor: not-allowed;
+    background-color: var(--neutral-100);
+    color: var(--neutral-400);
+  }
+
+  .slot-picker__day-label {
+    font-size: var(--font-size-xs);
+    line-height: 1.3334;
+  }
+
+  .slot-picker__day-number {
+    font-size: var(--font-size-lg);
+    line-height: 1.5556;
+    font-weight: 600;
+  }
+
+  .slot-picker__times {
+    margin-top: 1rem;
+  }
+
+  .slot-picker__time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (min-width: 40rem) {
+    .slot-picker__time-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .slot-picker__time {
+    border-radius: var(--radius-md);
+    border-style: solid;
+    border-width: 1px;
+    padding-block: 0.5rem;
+    font-size: var(--font-size-sm);
+    line-height: 1.4286;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  .slot-picker__time--taken {
+    cursor: not-allowed;
+    background-color: var(--neutral-100);
+    color: var(--neutral-400);
+    text-decoration-line: line-through;
+  }
+
+  .slot-picker__time-current {
+    display: block;
+    font-size: 10px;
+    text-decoration-line: none;
+  }
+}
